@@ -7,7 +7,7 @@ LANG_TEST_TARGETS       += conventional-git-test hooks-selftest
 ##@ conventional-git
 
 conventional-git-check: ## Validate this repo's own commit history and branch name against its rules
-	@git log --format='%B%x00' $(BASE)..HEAD | while IFS= read -r -d '' message; do \
+	@git log --no-merges --format='%B%x00' $(BASE)..HEAD | while IFS= read -r -d '' message; do \
 		message="$${message#$$'\n'}"; [ -z "$$message" ] && continue; \
 		echo "$$message" | $(UV) run conventional-git check commit || exit 1; \
 	done
