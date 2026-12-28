@@ -66,11 +66,11 @@ lint.per-file-ignores."tests/**/*.py" = [
   "suspicious-subprocess-import",
 ]
 lint.per-file-ignores."src/conventional_git/cli/*.py" = [
-  "boolean-default-value-positional-argument",
-  "too-many-arguments",
-  "too-many-positional-arguments",
+  "boolean-positional-parameter-default",
+  "too-many-parameters",
+  "too-many-positional-parameters",
 ]
-lint.per-file-ignores."src/conventional_git/{adapters,generation}/*.py" = ["no-self-use"]
+lint.per-file-ignores."src/conventional_git/{adapters,generation}/*.py" = ["unused-self"]
 
 [tool.mypy]
 strict = true
